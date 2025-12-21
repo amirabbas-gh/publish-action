@@ -1,0 +1,43 @@
+name: 'Publish Codemod'
+description: 'Publish a codemod to the Codemod registry using GitHub Actions OIDC'
+branding:
+  icon: 'upload-cloud'
+  color: 'green'
+
+inputs:
+  path:
+    description: 'Path to the codemod directory'
+    required: false
+    default: '.'
+  registry:
+    description: 'Registry URL'
+    required: false
+    default: 'https://app.codemod.com'
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '24'
+
+    - name: Install codemod CLI
+      shell: bash
+      run: npm install -g codemod@latest
+
+    - name: Get OIDC token
+      id: oidc
+      uses: actions/github-script@v7
+      with:
+        script: |
+          const token = await core.getIDToken('${{ inputs.registry }}');
+          core.setOutput('token', token);
+          core.setSecret(token);
+
+    - name: Publish codemod
+      shell: bash
+      env:
+        CODEMOD_AUTH_TOKEN: ${{ steps.oidc.outputs.token }}
+      working-directory: ${{ inputs.path }}
+      run: codemod publish
