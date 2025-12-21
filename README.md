@@ -37,7 +37,7 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Publish codemod
-        uses: codemod-com/codemod-publish-action@v1
+        uses: codemod/publish-action@v1
 ```
 
 ## Inputs
@@ -66,7 +66,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: codemod-com/codemod-publish-action@v1
+      - uses: codemod/publish-action@v1
 ```
 
 ### Publish from Subdirectory
@@ -88,7 +88,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: codemod-com/codemod-publish-action@v1
+      - uses: codemod/publish-action@v1
         with:
           path: codemods/my-codemod
 ```
@@ -113,7 +113,7 @@ jobs:
     environment: production  # Requires environment approval
     steps:
       - uses: actions/checkout@v4
-      - uses: codemod-com/codemod-publish-action@v1
+      - uses: codemod/publish-action@v1
 ```
 
 Then configure the trusted publisher with `environment: production` restriction.
